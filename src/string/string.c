@@ -134,36 +134,130 @@ char *strrchr(const char *str, int c)
 char *strstr(const char *haystack, const char *needle)
 {
 	/* TODO: Implement strstr(). */
-	
+	if (*needle == '\0') {
+		return (char *)haystack;
+	}
+
+	size_t len_n = strlen(needle);
+
+	for (; *haystack != '\0'; haystack++) {
+		size_t ok = 0; 
+
+		for (size_t idx = 0; idx < len_n; idx++) {
+			if (*(haystack + idx) == *(needle + idx)) {
+				ok++;
+
+			} else {
+				break;
+
+			}
+		}
+
+		if (ok == len_n) {
+			return (char *)haystack;
+		}
+	}
+
 	return NULL;
 }
 
 char *strrstr(const char *haystack, const char *needle)
 {
 	/* TODO: Implement strrstr(). */
-	return NULL;
+	if (*needle == '\0') {
+		return (char *)haystack;
+	}
+
+	size_t len_n = strlen(needle);
+
+	// pointer to the beggining of the substring
+	char *p = NULL;
+
+	for (; *haystack != '\0'; haystack++) {
+		size_t ok = 0; 
+
+		for (size_t idx = 0; idx < len_n; idx++) {
+			if (*(haystack + idx) == *(needle + idx)) {
+				ok++;
+
+			} else {
+				break;
+
+			}
+		}
+
+		if (ok == len_n) {
+			p = (char *)haystack;
+		}
+	}
+
+	return p;
 }
 
 void *memcpy(void *destination, const void *source, size_t num)
 {
 	/* TODO: Implement memcpy(). */
+	char *dest = (char *)destination;
+	const char *src = (const char *)source;
+
+	for (size_t idx = 0; idx < num; idx++) {
+		*(dest + idx) = *(src + idx);
+	}
+
 	return destination;
 }
 
 void *memmove(void *destination, const void *source, size_t num)
 {
 	/* TODO: Implement memmove(). */
+	char *dest = (char *)destination;
+	const char *src = (const char *)source;
+
+	if (num == 0 || dest == src) {
+		return destination;
+	}
+
+	if (dest < src) {
+		// destination is before source
+		for (size_t idx = 0; idx < num; idx++) {
+			*(dest + idx) = *(src + idx);
+		}
+
+	} else {
+		// destination is after source
+		for (size_t idx = num; idx > 0; idx--) {
+			*(dest + idx - 1) = *(src + idx - 1);
+		}
+		
+	}
+
 	return destination;
 }
 
 int memcmp(const void *ptr1, const void *ptr2, size_t num)
 {
 	/* TODO: Implement memcmp(). */
-	return -1;
+	const char *p1 = (const char *)ptr1;
+	const char *p2 = (const char *)ptr2;
+
+	for (size_t idx = 0; idx < num; idx++) {
+		if (p1[idx] != p2[idx]) {
+			return p1[idx] - p2[idx];
+		}
+	}
+
+	// if num bytes are identical
+	return 0;
 }
 
 void *memset(void *source, int value, size_t num)
 {
 	/* TODO: Implement memset(). */
+	char *src = (char *)source;
+
+	for (size_t idx = 0; idx < num; idx++) {
+		*(src + idx) = (char) value;
+	}
+
 	return source;
 }
