@@ -7,5 +7,13 @@
 int fstat(int fd, struct stat *st)
 {
 	/* TODO: Implement fstat(). */
-	return -1;
+	int ok = syscall(__NR_fstat, fd, st);
+
+	// case of failure
+	if (ok < 0) {
+		errno = -ok;
+		return -1;
+	}
+
+	return 0;
 }
