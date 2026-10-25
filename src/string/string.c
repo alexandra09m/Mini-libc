@@ -105,7 +105,7 @@ size_t strlen(const char *str)
 char *strchr(const char *str, int c)
 {
 	/* TODO: Implement strchr(). */
-	
+
 	do {
 		if (*str == (char)c) {
 			return (char *)str;
@@ -141,7 +141,7 @@ char *strstr(const char *haystack, const char *needle)
 	size_t len_n = strlen(needle);
 
 	for (; *haystack != '\0'; haystack++) {
-		size_t ok = 0; 
+		size_t ok = 0;
 
 		for (size_t idx = 0; idx < len_n; idx++) {
 			if (*(haystack + idx) == *(needle + idx)) {
@@ -149,7 +149,6 @@ char *strstr(const char *haystack, const char *needle)
 
 			} else {
 				break;
-
 			}
 		}
 
@@ -174,7 +173,7 @@ char *strrstr(const char *haystack, const char *needle)
 	char *p = NULL;
 
 	for (; *haystack != '\0'; haystack++) {
-		size_t ok = 0; 
+		size_t ok = 0;
 
 		for (size_t idx = 0; idx < len_n; idx++) {
 			if (*(haystack + idx) == *(needle + idx)) {
@@ -182,7 +181,6 @@ char *strrstr(const char *haystack, const char *needle)
 
 			} else {
 				break;
-
 			}
 		}
 
@@ -228,7 +226,6 @@ void *memmove(void *destination, const void *source, size_t num)
 		for (size_t idx = num; idx > 0; idx--) {
 			*(dest + idx - 1) = *(src + idx - 1);
 		}
-		
 	}
 
 	return destination;

@@ -29,7 +29,7 @@ void *malloc(size_t size)
 		errno = ENOMEM;
 		return NULL;
 	}
-	
+
 	return p;
 }
 

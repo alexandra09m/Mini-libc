@@ -8,7 +8,7 @@ extern "C" {
 #endif
 
 /* TODO: Add puts() declaration. */
-int puts(const char *s);
+int puts(const char *s); // NOLINT(build/include_what_you_use)
 
 #ifdef __cplusplus
 }

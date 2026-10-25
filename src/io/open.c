@@ -24,7 +24,7 @@ int open(const char *filename, int flags, ...)
 
 	int ok = syscall(__NR_open, filename, flags, mode);
 
-	// case of failure 
+	// case of failure
 	if (ok < 0) {
 		errno = -ok;
 		return -1;

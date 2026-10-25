@@ -9,7 +9,7 @@ off_t lseek(int fd, off_t offset, int whence)
 	/* TODO: Implement lseek(). */
 	int ok = syscall(__NR_lseek, fd, offset, whence);
 
-	// case of failure 
+	// case of failure
 	if (ok < 0) {
 		errno = -ok;
 		return -1;
